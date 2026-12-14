@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>У меня есть вопрос...</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+      background-size: 400% 400%;
+      animation: gradient 12s ease infinite;
+      padding: 20px;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 25px;
+      padding: 40px 35px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h2 {
+      color: #e84393;
+      font-size: 26px;
+      margin-bottom: 25px;
+    }
+
+    .question {
+      display: none;
+    }
+
+    .question.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question p {
+      font-size: 18px;
+      color: #444;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #fbc2eb;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+      transition: 0.3s;
+      margin-bottom: 15px;
+    }
+
+    input:focus {
+      border-color: #e84393;
+      box-shadow: 0 0 10px rgba(232, 67, 147, 0.3);
+    }
+
+    button {
+      background: linear-gradient(135deg, #e84393, #ff6b9d);
+      color: #fff;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(232, 67, 147, 0.4);
+    }
+
+    .error {
+      color: #e74c3c;
+      font-size: 14px;
+      margin-bottom: 10px;
+      min-height: 20px;
+    }
+
+    .final {
+      display: none;
+    }
+
+    .final.active {
+      display: block;
+      animation: pop 0.5s ease;
+    }
+
+    .final h2 {
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    .final p {
+      font-size: 18px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .heart {
+      font-size: 60px;
+      animation: beat 1s infinite;
+      display: inline-block;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .buttons-final {
+      display: flex;
+      gap: 12px;
+    }
+
+    .buttons-final button {
+      flex: 1;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #e84393, #ff6b9d);
+    }
+
+    .btn-no {
+      background: linear-gradient(135deg, #95a5a6, #bdc3c7);
+    }
+
+    .progress {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 25px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fbc2eb;
+      transition: 0.3s;
+    }
+
+    .dot.done {
+      background: #e84393;
+    }
+
+    .couple {
+      font-size: 48px;
+      margin-bottom: 10px;
+      letter-spacing: 5px;
+    }
+
+    .couple span {
+      display: inline-block;
+      animation: beat 1.4s infinite;
+    }
+
+    .couple span:nth-child(2) { animation-delay: 0.2s; }
+    .couple span:nth-child(3) { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="progress">
+      <div class="dot" id="dot1"></div>
+      <div class="dot" id="dot2"></div>
+      <div class="dot" id="dot3"></div>
+    </div>
+
+    <div class="question active" id="q1">
+      <h2>Вопрос 1 из 3</h2>
+      <p>Как меня зовут?</p>
+      <input type="text" id="answer1" placeholder="Введи имя...">
+      <div class="error" id="err1"></div>
+      <button onclick="checkAnswer(1)">Дальше →</button>
+    </div>
+
+    <div class="question" id="q2">
+      <h2>Вопрос 2 из 3</h2>
+      <p>Сколько мне лет?</p>
+      <input type="number" id="answer2" placeholder="Введи число...">
+      <div class="error" id="err2"></div>
+      <button onclick="checkAnswer(2)">Дальше →</button>
+    </div>
+
+    <div class="question" id="q3">
+      <h2>Вопрос 3 из 3</h2>
+      <p>Где я живу?</p>
+      <input type="text" id="answer3" placeholder="Введи город...">
+      <div class="error" id="err3"></div>
+      <button onclick="checkAnswer(3)">Дальше →</button>
+    </div>
+
+    <div class="final" id="final">
+      <div class="heart">❤️</div>
+      <h2>Ты прошёл(ла) все вопросы!</h2>
+      <p>Ты меня знаешь... а значит, ты мне очень нравишься. 💕<br><br>Так что, <b>будешь со мной встречаться?</b></p>
+      <div class="buttons-final">
+        <button class="btn-yes" onclick="sayYes()">Да 💖</button>
+        <button class="btn-no" id="noBtn" onclick="sayNo()">Нет</button>
+      </div>
+    </div>
+
+    <div class="final" id="yesScreen">
+      <div class="couple"><span>👑</span></div>
+      <h2>Урааа! 🎉</h2>
+      <p>Я очень рад(а)! Ты сделал(а) меня самым счастливым человеком! 💕<br><br>И знаешь, я <b>хочу, чтобы мы были как Макс и Алина</b> — так же дружно, весело и навсегда. 🥰</p>
+    </div>
+  </div>
+
+  <script>
+    const correct = {
+      1: 'тимофей',
+      2: '12',
+      3: 'питер'
+    };
+
+    function normalize(s) {
+      return s.trim().toLowerCase().replace(/\s+/g, '');
+    }
+
+    function checkAnswer(n) {
+      const i = document.getElementById('answer' + n);
+      const e = document.getElementById('err' + n);
+      const v = normalize(i.value);
+
+      if (!v) {
+        e.textContent = 'Пожалуйста, введи ответ 🙏';
+        return;
+      }
+
+      if (v === correct[n]) {
+        e.textContent = '';
+        document.getElementById('q' + n).classList.remove('active');
+        document.getElementById('dot' + n).classList.add('done');
+        if (n < 3) {
+          document.getElementById('q' + (n + 1)).classList.add('active');
+        } else {
+          document.getElementById('final').classList.add('active');
+        }
+      } else {
+        e.textContent = 'Хмм, попробуй ещё раз 🤔';
+        i.value = '';
+        i.focus();
+      }
+    }
+
+    document.querySelectorAll('input').forEach(i => {
+      i.addEventListener('keypress', e => {
+        if (e.key === 'Enter') {
+          i.nextElementSibling.nextElementSibling.click();
+        }
+      });
+    });
+
+    const noBtn = document.getElementById('noBtn');
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * 100 - 50;
+      const y = Math.random() * 100 - 50;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function sayYes() {
+      document.getElementById('final').classList.remove('active');
+      document.getElementById('yesScreen').classList.add('active');
+    }
+
+    function sayNo() {
+      alert('Ну ладно... но я всё равно буду ждать! 😊');
+    }
+  </script>
+</body>
+</html>
